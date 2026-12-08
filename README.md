@@ -34,5 +34,7 @@ XPC-Verbindung (App beendet/abgestürzt), Akku-Grenze (Standard 10 %, Hysterese 
 
 ## Weitergabe ohne Developer-Konto
 
+Das Release ist für **Apple Silicon** (arm64) gebaut, ab macOS 13.
+
 Die App ist nur ad-hoc signiert. Andere Nutzer müssen sie beim ersten Start unter
 **Systemeinstellungen → Datenschutz & Sicherheit → „Trotzdem öffnen“** freigeben.
