@@ -30,7 +30,7 @@ struct WatchedApp: Codable, Identifiable, Hashable {
 
 /// Alle Einstellungen, in UserDefaults gespeichert.
 final class AppSettings: ObservableObject {
-    private let defaults = UserDefaults.standard
+    private let defaults: UserDefaults
 
     @Published var watchedApps: [WatchedApp] {
         didSet {
@@ -57,7 +57,8 @@ final class AppSettings: ObservableObject {
         static let didSetup = "didInitialSetup"
     }
 
-    init() {
+    init(defaults: UserDefaults = .standard, suggestAbleton: Bool = true) {
+        self.defaults = defaults
         defaults.register(defaults: [
             Keys.keepDisplayAwake: false,
             Keys.allowClamshell: true,
@@ -82,7 +83,7 @@ final class AppSettings: ObservableObject {
 
         if !defaults.bool(forKey: Keys.didSetup) {
             defaults.set(true, forKey: Keys.didSetup)
-            if watchedApps.isEmpty { watchedApps = Self.findAbleton() }
+            if suggestAbleton && watchedApps.isEmpty { watchedApps = Self.findAbleton() }
         }
     }
 

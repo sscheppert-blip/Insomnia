@@ -24,7 +24,7 @@ struct SettingsView: View {
             Divider()
             footer
         }
-        .frame(width: 520, height: 760)
+        .frame(width: 520, height: 800)
         .alert("Hinweis", isPresented: Binding(get: { model.lastError != nil },
                                               set: { if !$0 { model.lastError = nil } })) {
             Button("OK") { model.lastError = nil }
@@ -132,7 +132,7 @@ struct SettingsView: View {
 
     private var footer: some View {
         HStack(alignment: .center) {
-            Text("Fenster schließen: Insomnia läuft im Hintergrund weiter.\nErneut öffnen über Spotlight oder den Programme-Ordner.")
+            Text("Insomnia läuft auch mit geschlossenem\nFenster im Hintergrund weiter.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Spacer()

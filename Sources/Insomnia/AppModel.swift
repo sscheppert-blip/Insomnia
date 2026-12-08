@@ -10,7 +10,7 @@ struct RunningCandidate: Identifiable {
 
 /// Verbindet Einstellungen, App-Erkennung, Assertions und Helfer.
 final class AppModel: ObservableObject {
-    let settings = AppSettings()
+    let settings: AppSettings
     let monitor = AppMonitor()
     let helper = HelperClient()
     private let power = PowerAssertions()
@@ -27,6 +27,17 @@ final class AppModel: ObservableObject {
     private var cancellables: Set<AnyCancellable> = []
     private var lastActive: [WatchedApp] = []
     private var statusTimer: Timer?
+
+    init(settings: AppSettings = AppSettings()) {
+        self.settings = settings
+    }
+
+    /// Nur für den Screenshot-Modus: Zustand vorgeben, ohne echte Assertions/Helfer.
+    func applyDemoState(running: [WatchedApp], helper: HelperState, loginItem: Bool) {
+        monitor.simulate(running: running)
+        helperState = helper
+        loginItemEnabled = loginItem
+    }
 
     var activeApps: [WatchedApp] { monitor.runningWatched }
     var isActive: Bool { !activeApps.isEmpty }

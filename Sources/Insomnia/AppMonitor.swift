@@ -31,6 +31,11 @@ final class AppMonitor: ObservableObject {
         runningWatched.contains(app)
     }
 
+    /// Nur für den Screenshot-Modus.
+    func simulate(running: [WatchedApp]) {
+        runningWatched = running
+    }
+
     func refresh() {
         let running = Set(NSWorkspace.shared.runningApplications
             .filter { !$0.isTerminated }
